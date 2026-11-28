@@ -20,11 +20,18 @@ resources:
           default: ${var.catalog}
         - name: schema
           default: ${var.schema}
-
       tasks:
-        - task_key: notebook_task
+        - task_key: sample_notebook
           notebook_task:
             notebook_path: ../src/sample_notebook.ipynb
+           
+        - task_key: Transaction_360
+          depends_on:
+            - task_key: sample_notebook
+          notebook_task:
+            notebook_path: ../src/sample_notebook2.ipynb
+         
+   
 
       environments:
         - environment_key: default
