@@ -20,7 +20,7 @@ resources:
           default: ${var.catalog}
         - name: schema
           default: ${var.schema}
-       tasks:
+      tasks:
         - task_key: sample_notebook
           notebook_task:
             notebook_path: ../src/sample_notebook.ipynb
